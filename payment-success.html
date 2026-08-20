@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Payment Verification | Maiduguri Capital School
+  </title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+      background: #f3f6f8;
+      color: #172033;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: auto;
+    }
+
+
+    /* =========================================
+       LOADING
+    ========================================= */
+
+    .loading-card {
+      background: white;
+      border-radius: 18px;
+      padding: 60px 30px;
+      text-align: center;
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, .08);
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+
+      border: 4px solid #dce8ea;
+      border-top-color: #087f8c;
+
+      border-radius: 50%;
+
+      animation:
+        spin .8s linear infinite;
+
+      margin: 0 auto 25px;
+    }
+
+    @keyframes spin {
+
+      to {
+        transform: rotate(360deg);
+      }
+
+    }
+
+    .loading-card h2 {
+      margin-bottom: 10px;
+    }
+
+    .loading-card p {
+      color: #697784;
+    }
+
+
+    /* =========================================
+       RESULT MESSAGE
+    ========================================= */
+
+    .result-card {
+      background: white;
+      border-radius: 18px;
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, .08);
+    }
+
+    .result-icon {
+      width: 70px;
+      height: 70px;
+
+      border-radius: 50%;
+
+      display: grid;
+      place-items: center;
+
+      margin: 0 auto 20px;
+
+      font-size: 35px;
+      font-weight: 800;
+    }
+
+    .success-icon {
+      background: #e7f7ef;
+      color: #16805d;
+    }
+
+    .error-icon {
+      background: #fdecec;
+      color: #c53030;
+    }
+
+    .result-card h1 {
+      margin-bottom: 10px;
+    }
+
+    .result-card p {
+      color: #697784;
+      line-height: 1.7;
+    }
+
+    .reference {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f5f8f9;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+
+    /* =========================================
+       RECEIPT
+    ========================================= */
+
+    .receipt {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, .08);
+    }
+
+    .receipt-header {
+      background:
+        linear-gradient(
+          135deg,
+          #087f8c,
+          #075985
+        );
+
+      color: white;
+
+      padding: 38px 45px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 62px;
+      height: 62px;
+
+      background: white;
+      color: #087f8c;
+
+      border-radius: 12px;
+
+      display: grid;
+      place-items: center;
+
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .school-name {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .school-subtitle {
+      margin-top: 5px;
+      font-size: 13px;
+      opacity: .85;
+    }
+
+    .receipt-title {
+      text-align: right;
+    }
+
+    .receipt-title h1 {
+      font-size: 30px;
+      letter-spacing: 1px;
+    }
+
+    .receipt-title p {
+      margin-top: 5px;
+      font-size: 12px;
+      opacity: .85;
+    }
+
+
+    /* =========================================
+       PAID BADGE
+    ========================================= */
+
+    .paid-banner {
+      padding: 22px 45px;
+
+      background: #eaf8f1;
+
+      border-bottom:
+        1px solid #d5eee2;
+
+      color: #16805d;
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      font-weight: 800;
+    }
+
+    .paid-check {
+      width: 30px;
+      height: 30px;
+
+      border-radius: 50%;
+
+      background: #16805d;
+      color: white;
+
+      display: grid;
+      place-items: center;
+
+      font-size: 16px;
+    }
+
+
+    /* =========================================
+       RECEIPT BODY
+    ========================================= */
+
+    .receipt-body {
+      padding: 40px 45px;
+    }
+
+    .receipt-grid {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 30px;
+
+      margin-bottom: 35px;
+    }
+
+    .receipt-section h3 {
+      font-size: 11px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1px;
+
+      color: #7b8794;
+
+      margin-bottom: 8px;
+    }
+
+    .receipt-section p {
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+
+    /* =========================================
+       ITEM
+    ========================================= */
+
+    .item {
+      border:
+        1px solid #e3eaed;
+
+      border-radius: 12px;
+
+      padding: 22px;
+
+      margin-bottom: 25px;
+    }
+
+    .item-top {
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        flex-start;
+
+      gap: 20px;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .item-description {
+      color: #7b8794;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .item-amount {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .regular-price {
+      color: #8a969f;
+
+      text-decoration:
+        line-through;
+
+      font-size: 13px;
+
+      display: none;
+    }
+
+    .final-price {
+      color: #087f8c;
+
+      font-size: 21px;
+
+      font-weight: 900;
+    }
+
+
+    /* =========================================
+       SUMMARY
+    ========================================= */
+
+    .summary {
+      max-width: 420px;
+
+      margin-left: auto;
+    }
+
+    .summary-row {
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      padding: 9px 0;
+
+      color: #65717d;
+
+      font-size: 14px;
+    }
+
+    .summary-row strong {
+      color: #172033;
+    }
+
+    .discount {
+      color: #16805d !important;
+    }
+
+    .total {
+      border-top:
+        2px solid #087f8c;
+
+      border-bottom:
+        2px solid #087f8c;
+
+      padding: 18px 0;
+
+      margin-top: 10px;
+
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      align-items: center;
+    }
+
+    .total span {
+      font-weight: 800;
+    }
+
+    .total strong {
+      color: #087f8c;
+      font-size: 25px;
+    }
+
+
+    /* =========================================
+       PAYMENT DETAILS
+    ========================================= */
+
+    .payment-details {
+      margin-top: 35px;
+
+      padding-top: 25px;
+
+      border-top:
+        1px solid #e5eaed;
+    }
+
+    .payment-details h3 {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .detail-row {
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      gap: 20px;
+
+      padding: 8px 0;
+
+      font-size: 13px;
+    }
+
+    .detail-row span:first-child {
+      color: #7b8794;
+    }
+
+    .detail-row span:last-child {
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+
+    .receipt-footer {
+      background: #f8fafb;
+
+      padding: 25px 45px;
+
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      gap: 30px;
+
+      color: #697784;
+
+      font-size: 12px;
+
+      line-height: 1.7;
+    }
+
+
+    /* =========================================
+       ACTIONS
+    ========================================= */
+
+    .actions {
+      display: flex;
+
+      justify-content:
+        center;
+
+      gap: 12px;
+
+      margin-top: 25px;
+    }
+
+    .button {
+      border: none;
+
+      border-radius: 9px;
+
+      padding: 13px 22px;
+
+      cursor: pointer;
+
+      font-weight: 800;
+
+      font-size: 14px;
+    }
+
+    .button-primary {
+      background: #087f8c;
+      color: white;
+    }
+
+    .button-secondary {
+      background: #e7edef;
+      color: #34434f;
+    }
+
+    .button:hover {
+      opacity: .9;
+    }
+
+
+    /* =========================================
+       HIDDEN
+    ========================================= */
+
+    .hidden {
+      display: none !important;
+    }
+
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media (max-width: 650px) {
+
+      body {
+        padding: 10px;
+      }
+
+      .receipt-header {
+        padding: 28px 25px;
+
+        flex-direction: column;
+
+        align-items:
+          flex-start;
+      }
+
+      .receipt-title {
+        text-align: left;
+      }
+
+      .paid-banner {
+        padding: 18px 25px;
+      }
+
+      .receipt-body {
+        padding: 30px 25px;
+      }
+
+      .receipt-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .item-top {
+        flex-direction: column;
+      }
+
+      .item-amount {
+        text-align: left;
+      }
+
+      .summary {
+        max-width: none;
+      }
+
+      .receipt-footer {
+        padding: 25px;
+        flex-direction: column;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+    }
+
+
+    /* =========================================
+       PRINT
+    ========================================= */
+
+    @media print {
+
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        max-width: none;
+      }
+
+      .receipt {
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .actions {
+        display: none !important;
+      }
+
+      .receipt-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .paid-banner {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+  <!-- =========================================
+       LOADING
+  ========================================== -->
+
+  <div
+    id="loading"
+    class="loading-card"
+  >
+
+    <div class="spinner"></div>
+
+    <h2>
+      Verifying Payment
+    </h2>
+
+    <p>
+      Please wait while we securely verify
+      your transaction with Paystack.
+    </p>
+
+  </div>
+
+
+  <!-- =========================================
+       ERROR / NOT PAID
+  ========================================== -->
+
+  <div
+    id="result"
+    class="result-card hidden"
+  >
+
+    <div
+      id="resultIcon"
+      class="result-icon"
+    >
+      !
+    </div>
+
+    <h1 id="resultTitle">
+      Payment Verification
+    </h1>
+
+    <p id="resultMessage">
+      Please wait...
+    </p>
+
+    <div
+      id="resultReference"
+      class="reference hidden"
+    ></div>
+
+    <div class="actions">
+
+      <button
+        class="button button-primary"
+        onclick="window.location.href='/'"
+      >
+        Return to Website
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================
+       PAID RECEIPT
+  ========================================== -->
+
+  <div
+    id="receipt"
+    class="receipt hidden"
+  >
+
+    <!-- HEADER -->
+
+    <header class="receipt-header">
+
+      <div class="brand">
+
+        <div class="logo">
+          MCS
+        </div>
+
+        <div>
+
+          <div class="school-name">
+            Maiduguri Capital School
+          </div>
+
+          <div class="school-subtitle">
+            Technology Services &amp;
+            Digital Infrastructure
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="receipt-title">
+
+        <h1>
+          PAYMENT RECEIPT
+        </h1>
+
+        <p>
+          Official Payment Confirmation
+        </p>
+
+      </div>
+
+    </header>
+
+
+    <!-- PAID -->
+
+    <div class="paid-banner">
+
+      <div class="paid-check">
+        ✓
+      </div>
+
+      <span>
+        PAYMENT SUCCESSFULLY VERIFIED
+      </span>
+
+    </div>
+
+
+    <!-- BODY -->
+
+    <section class="receipt-body">
+
+
+      <!-- CUSTOMER / RECEIPT INFO -->
+
+      <div class="receipt-grid">
+
+
+        <div class="receipt-section">
+
+          <h3>
+            Paid By
+          </h3>
+
+          <p>
+            <strong id="customerEmail">
+              —
+            </strong>
+          </p>
+
+        </div>
+
+
+        <div class="receipt-section">
+
+          <h3>
+            Receipt Information
+          </h3>
+
+          <p>
+
+            <strong>
+              Reference:
+            </strong>
+
+            <span id="receiptReference">
+              —
+            </span>
+
+            <br>
+
+            <strong>
+              Payment Date:
+            </strong>
+
+            <span id="paymentDate">
+              —
+            </span>
+
+          </p>
+
+        </div>
+
+
+      </div>
+
+
+      <!-- ITEM -->
+
+      <div class="item">
+
+        <div class="item-top">
+
+
+          <div>
+
+            <div class="item-name">
+              Domain Name, Hosting, Site Update
+              &amp; Maintenance
+            </div>
+
+            <div
+              class="item-description"
+              id="servicePeriod"
+            >
+              —
+            </div>
+
+          </div>
+
+
+          <div class="item-amount">
+
+            <div
+              id="regularPrice"
+              class="regular-price"
+            >
+              —
+            </div>
+
+            <div
+              id="finalPrice"
+              class="final-price"
+            >
+              —
+            </div>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+      <!-- SUMMARY -->
+
+      <div class="summary">
+
+
+        <div class="summary-row">
+
+          <span>
+            Regular Price
+          </span>
+
+          <strong id="summaryRegular">
+            —
+          </strong>
+
+        </div>
+
+
+        <div
+          id="discountRow"
+          class="summary-row"
+        >
+
+          <span>
+            Discount
+          </span>
+
+          <strong
+            id="summaryDiscount"
+            class="discount"
+          >
+            —
+          </strong>
+
+        </div>
+
+
+        <div
+          id="discountPercentRow"
+          class="summary-row"
+        >
+
+          <span>
+            Discount Rate
+          </span>
+
+          <strong
+            id="summaryDiscountPercent"
+            class="discount"
+          >
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="total">
+
+          <span>
+            TOTAL PAID
+          </span>
+
+          <strong id="totalPaid">
+            —
+          </strong>
+
+        </div>
+
+
+      </div>
+
+
+      <!-- PAYMENT DETAILS -->
+
+      <div class="payment-details">
+
+        <h3>
+          Payment Details
+        </h3>
+
+
+        <div class="detail-row">
+
+          <span>
+            Transaction ID
+          </span>
+
+          <span id="transactionId">
+            —
+          </span>
+
+        </div>
+
+
+        <div class="detail-row">
+
+          <span>
+            Paystack Reference
+          </span>
+
+          <span id="paystackReference">
+            —
+          </span>
+
+        </div>
+
+
+        <div class="detail-row">
+
+          <span>
+            Payment Status
+          </span>
+
+          <span>
+            Successful
+          </span>
+
+        </div>
+
+
+        <div class="detail-row">
+
+          <span>
+            Payment Channel
+          </span>
+
+          <span id="paymentChannel">
+            —
+          </span>
+
+        </div>
+
+
+        <div class="detail-row">
+
+          <span>
+            Currency
+          </span>
+
+          <span id="currency">
+            NGN
+          </span>
+
+        </div>
+
+
+      </div>
+
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="receipt-footer">
+
+      <div>
+
+        <strong>
+          Maiduguri Capital School
+        </strong>
+
+        <br>
+
+        Maiduguri, Borno State, Nigeria
+
+      </div>
+
+
+      <div>
+
+        This receipt confirms that the payment
+        associated with the reference above has
+        been successfully verified.
+
+      </div>
+
+    </footer>
+
+
+  </div>
+
+
+  <!-- =========================================
+       RECEIPT ACTIONS
+  ========================================== -->
+
+  <div
+    id="receiptActions"
+    class="actions hidden"
+  >
+
+    <button
+      class="button button-primary"
+      onclick="downloadReceipt()"
+    >
+      Download / Save Receipt
+    </button>
+
+
+    <button
+      class="button button-secondary"
+      onclick="window.location.href='/'"
+    >
+      Return to Website
+    </button>
+
+  </div>
+
+
+</div>
+
+
+<script>
+
+
+/* =================================================
+   CONFIGURATION
+================================================= */
+
+
+/*
+ * Your actual payment verification Worker.
+ */
+const VERIFY_URL =
+  "https://payment-verify.yusufmainaishaku.workers.dev/";
+
+
+
+/* =================================================
+   HELPERS
+================================================= */
+
+
+/*
+ * Format Nigerian Naira
+ */
+function formatNairaFromKobo(amount) {
+
+  const naira =
+    Number(amount || 0) / 100;
+
+  return (
+    "₦" +
+    naira.toLocaleString(
+      "en-NG",
+      {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }
+    )
+  );
+
+}
+
+
+/*
+ * Format date
+ */
+function formatDate(dateString) {
+
+  if (!dateString) {
+    return "—";
+  }
+
+  const date =
+    new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) {
+    return dateString;
+  }
+
+  return date.toLocaleString(
+    "en-NG",
+    {
+      dateStyle: "long",
+      timeStyle: "short"
+    }
+  );
+
+}
+
+
+/*
+ * Get reference from URL
+ */
+function getReference() {
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  /*
+   * Paystack normally returns:
+   *
+   * ?reference=MCS-XXXX
+   *
+   * We also accept trxref as fallback.
+   */
+
+  return (
+    params.get("reference") ||
+    params.get("trxref")
+  );
+
+}
+
+
+/* =================================================
+   SHOW ERROR
+================================================= */
+
+function showError(
+  title,
+  message,
+  reference = null
+) {
+
+  document
+    .getElementById("loading")
+    .classList.add("hidden");
+
+
+  document
+    .getElementById("receipt")
+    .classList.add("hidden");
+
+
+  document
+    .getElementById("receiptActions")
+    .classList.add("hidden");
+
+
+  const result =
+    document.getElementById(
+      "result"
+    );
+
+  result.classList.remove(
+    "hidden"
+  );
+
+
+  const icon =
+    document.getElementById(
+      "resultIcon"
+    );
+
+  icon.className =
+    "result-icon error-icon";
+
+  icon.textContent = "!";
+
+
+  document.getElementById(
+    "resultTitle"
+  ).textContent =
+    title;
+
+
+  document.getElementById(
+    "resultMessage"
+  ).textContent =
+    message;
+
+
+  if (reference) {
+    
+    const ref =
+      document.getElementById(
+        "resultReference"
+      );
+
+    ref.textContent =
+      "Reference: " + reference;
+
+    ref.classList.remove(
+      "hidden"
+    );
+
+  }
+
+}
+
+
+/* =================================================
+   SHOW RECEIPT
+================================================= */
+
+function showReceipt(payment) {
+
+
+  /*
+   * Hide loading/result
+   */
+
+  document
+    .getElementById("loading")
+    .classList.add("hidden");
+
+
+  document
+    .getElementById("result")
+    .classList.add("hidden");
+
+
+  /*
+   * Show receipt
+   */
+
+  document
+    .getElementById("receipt")
+    .classList.remove(
+      "hidden"
+    );
+
+
+  document
+    .getElementById("receiptActions")
+    .classList.remove(
+      "hidden"
+    );
+
+
+  /*
+   * Customer
+   */
+
+  document.getElementById(
+    "customerEmail"
+  ).textContent =
+    payment.customer?.email ||
+    "—";
+
+
+  /*
+   * Reference
+   */
+
+  document.getElementById(
+    "receiptReference"
+  ).textContent =
+    payment.reference ||
+    "—";
+
+
+  document.getElementById(
+    "paystackReference"
+  ).textContent =
+    payment.reference ||
+    "—";
+
+
+  /*
+   * Date
+   */
+
+  document.getElementById(
+    "paymentDate"
+  ).textContent =
+    formatDate(
+      payment.paid_at
+    );
+
+
+  /*
+   * Transaction ID
+   */
+
+  document.getElementById(
+    "transactionId"
+  ).textContent =
+    payment.transaction_id ||
+    "—";
+
+
+  /*
+   * Service period
+   */
+
+  const years =
+    Number(payment.years || 0);
+
+
+  document.getElementById(
+    "servicePeriod"
+  ).textContent =
+    years
+      ? `${years} ${
+          years === 1
+            ? "Year"
+            : "Years"
+        } Service Package`
+      : "Service Package";
+
+
+  /*
+   * Regular price
+   */
+
+  const regularPrice =
+    Number(
+      payment.regular_price || 0
+    );
+
+
+  const discount =
+    Number(
+      payment.discount || 0
+    );
+
+
+  const discountPercent =
+    Number(
+      payment.discount_percent || 0
+    );
+
+
+  const finalPrice =
+    Number(
+      payment.amount || 0
+    );
+
+
+  document.getElementById(
+    "summaryRegular"
+  ).textContent =
+    regularPrice
+      ? formatNairaFromKobo(
+          regularPrice * 100
+        )
+      : formatNairaFromKobo(
+          finalPrice
+        );
+
+
+  /*
+   * Item price
+   */
+
+  document.getElementById(
+    "finalPrice"
+  ).textContent =
+    formatNairaFromKobo(
+      finalPrice
+    );
+
+
+  /*
+   * Discount
+   */
+
+  if (discount > 0) {
+
+    const regularElement =
+      document.getElementById(
+        "regularPrice"
+      );
+
+
+    regularElement.textContent =
+      formatNairaFromKobo(
+        regularPrice * 100
+      );
+
+
+    regularElement.style.display =
+      "block";
+
+
+    document.getElementById(
+      "summaryDiscount"
+    ).textContent =
+      "-" +
+      formatNairaFromKobo(
+        discount * 100
+      );
+
+
+    document.getElementById(
+      "summaryDiscountPercent"
+    ).textContent =
+      discountPercent +
+      "%";
+
+
+    document.getElementById(
+      "discountRow"
+    ).style.display =
+      "flex";
+
+
+    document.getElementById(
+      "discountPercentRow"
+    ).style.display =
+      "flex";
+
+
+  } else {
+
+    document.getElementById(
+      "regularPrice"
+    ).style.display =
+      "none";
+
+
+    document.getElementById(
+      "discountRow"
+    ).style.display =
+      "none";
+
+
+    document.getElementById(
+      "discountPercentRow"
+    ).style.display =
+      "none";
+
+  }
+
+
+  /*
+   * Total
+   */
+
+  document.getElementById(
+    "totalPaid"
+  ).textContent =
+    formatNairaFromKobo(
+      finalPrice
+    );
+
+
+  /*
+   * Payment channel
+   */
+
+  document.getElementById(
+    "paymentChannel"
+  ).textContent =
+    payment.channel ||
+    "Paystack";
+
+
+  /*
+   * Currency
+   */
+
+  document.getElementById(
+    "currency"
+  ).textContent =
+    payment.currency ||
+    "NGN";
+
+}
+
+
+/* =================================================
+   VERIFY PAYMENT
+================================================= */
+
+async function verifyPayment() {
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const reference =
+    params.get("reference") ||
+    params.get("trxref");
+
+
+  console.log(
+    "Payment reference:",
+    reference
+  );
+
+
+  if (!reference) {
+
+    showError(
+      "Payment Reference Missing",
+      "No Paystack transaction reference was found in the URL."
+    );
+
+    return;
+
+  }
+
+
+  try {
+
+    console.log(
+      "Calling payment verification Worker:",
+      VERIFY_URL
+    );
+
+
+    const response =
+      await fetch(
+        VERIFY_URL,
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body: JSON.stringify({
+            reference: reference
+          })
+        }
+      );
+
+
+    console.log(
+      "HTTP status:",
+      response.status
+    );
+
+
+    const text =
+      await response.text();
+
+
+    console.log(
+      "Raw Worker response:",
+      text
+    );
+
+
+    let result;
+
+    try {
+
+      result =
+        JSON.parse(text);
+
+    } catch (error) {
+
+      throw new Error(
+        "The verification server returned an invalid response."
+      );
+
+    }
+
+
+    console.log(
+      "Parsed verification response:",
+      result
+    );
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        result.message ||
+        `Verification failed (${response.status}).`
+      );
+
+    }
+
+
+    if (!result.status) {
+
+      throw new Error(
+        result.message ||
+        "Payment verification failed."
+      );
+
+    }
+
+
+    const payment =
+      result.data;
+
+
+    console.log(
+      "Verified payment:",
+      payment
+    );
+
+
+    if (
+      payment &&
+      payment.successful === true &&
+      payment.status === "success"
+    ) {
+
+      console.log(
+        "PAYMENT VERIFIED SUCCESSFULLY"
+      );
+
+
+      showReceipt(
+        payment
+      );
+
+      return;
+
+    }
+
+
+    showError(
+
+      "Payment Not Confirmed",
+
+      "Paystack has not confirmed this transaction as successful yet.",
+
+      payment?.reference ||
+      reference
+
+    );
+
+
+  } catch (error) {
+
+    console.error(
+      "PAYMENT VERIFICATION ERROR:",
+      error
+    );
+
+
+    showError(
+
+      "Unable to Verify Payment",
+
+      error.message ||
+      "Unable to verify the payment.",
+
+      reference
+
+    );
+
+  }
+
+}
+
+
+/* =================================================
+   DOWNLOAD / PRINT RECEIPT
+================================================= */
+
+function downloadReceipt() {
+
+  /*
+   * Browser's print dialog allows the customer
+   * to choose "Save as PDF".
+   *
+   * This is more reliable than trying to create
+   * a PDF inside the browser.
+   */
+
+  window.print();
+
+}
+
+
+/* =================================================
+   START
+================================================= */
+
+verifyPayment();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- =========================================================
+     SEO & SOCIAL SHARING META
+========================================================= -->
+
+<meta
+  name="description"
+  content="Maiduguri Capital School — Official payment verification and digital receipt portal."
+>
+
+<meta
+  name="keywords"
+  content="Maiduguri Capital School, MCS, payment, receipt, payment verification, school services, Maiduguri, Borno State"
+>
+
+<meta
+  name="author"
+  content="Maiduguri Capital School"
+>
+
+<meta
+  name="robots"
+  content="noindex, nofollow"
+>
+
+
+<!-- =========================================================
+     OPEN GRAPH — FACEBOOK, WHATSAPP, LINKEDIN, ETC.
+========================================================= -->
+
+<meta
+  property="og:type"
+  content="website"
+>
+
+<meta
+  property="og:site_name"
+  content="Maiduguri Capital School"
+>
+
+<meta
+  property="og:title"
+  content="Maiduguri Capital School | Payment Verification"
+>
+
+<meta
+  property="og:description"
+  content="Official website management payment portal of Maiduguri Capital School."
+>
+
+<meta
+  property="og:image"
+  content="https://maiduguricapitalschool.com/logo.png"
+>
+
+<meta
+  property="og:image:alt"
+  content="Maiduguri Capital School"
+>
+
+<meta
+  property="og:url"
+  content="https://maiduguricapitalschool.com/caps-site-mgt-invoice.html"
+>
+
+<meta
+  property="og:locale"
+  content="en_NG"
+>
+
+
+<!-- =========================================================
+     TWITTER / X
+========================================================= -->
+
+<meta
+  name="twitter:card"
+  content="summary"
+>
+
+<meta
+  name="twitter:title"
+  content="Maiduguri Capital School | Website Management Payment"
+>
+
+<meta
+  name="twitter:description"
+  content="Official website management payment, verification and digital receipt portal of Maiduguri Capital School."
+>
+
+<meta
+  name="twitter:image"
+  content="https://maiduguricapitalschool.com/logo.png"
+>
+
+<meta
+  name="twitter:image:alt"
+  content="Maiduguri Capital School"
+>
+
+
+<!-- =========================================================
+     THEME / MOBILE
+========================================================= -->
+
+<meta
+  name="theme-color"
+  content="#087f8c"
+>
+
+<meta
+  name="mobile-web-app-capable"
+  content="yes"
+>
+
+<meta
+  name="apple-mobile-web-app-capable"
+  content="yes"
+>
+
+<meta
+  name="apple-mobile-web-app-title"
+  content="Maiduguri Capital School"
+>
+  <title>Maiduguri Capital School — Invoice</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+     background: #f3f6f9;
+      color: #172033;
+      padding: 40px 20px;
+    }
+
+    .invoice {
+      max-width: 1050px;
+      margin: auto;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, .08);
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #087f8c, #075985);
+      color: white;
+      padding: 42px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .school-brand {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: white;
+      color: #087f8c;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .school-name {
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .school-subtitle {
+      margin-top: 5px;
+      opacity: .85;
+      font-size: 14px;
+    }
+
+    .invoice-title {
+      text-align: right;
+    }
+
+    .invoice-title h1 {
+      font-size: 38px;
+      letter-spacing: 2px;
+    }
+
+    .invoice-title p {
+      margin-top: 7px;
+      opacity: .85;
+      font-size: 14px;
+    }
+
+    /* DETAILS */
+    .details {
+      padding: 35px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      border-bottom: 1px solid #e7ebef;
+    }
+
+    .detail-box h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #7b8794;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .detail-box p {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .right {
+      text-align: right;
+    }
+
+    /* PLAN SELECTOR */
+    .plan-selector {
+      padding: 35px 48px 10px;
+    }
+
+    .plan-selector h3 {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .plan {
+      border: 1px solid #d9e1e5;
+      background: #fff;
+      color: #172033;
+      border-radius: 12px;
+      padding: 15px 10px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .plan strong,
+    .plan span {
+      display: block;
+    }
+
+    .plan strong {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .plan span {
+      font-size: 13px;
+      color: #687681;
+    }
+
+    .plan:hover {
+      border-color: #087f8c;
+    }
+
+    .plan.active {
+      background: #087f8c;
+      border-color: #087f8c;
+      color: white;
+    }
+
+    .plan.active span {
+      color: rgba(255,255,255,.85);
+    }
+
+    /* PLAN PRICE */
+    .plan-price {
+      display: flex !important;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .plan-regular {
+      color: #8a969f;
+      font-size: 11px;
+      text-decoration: line-through;
+    }
+
+    .plan-discounted {
+      font-weight: 800;
+    }
+
+    .plan.active .plan-regular {
+      color: rgba(255,255,255,.65);
+    }
+
+    .plan.active .plan-discounted {
+      color: white;
+    }
+
+    /* INVOICE ITEM */
+    .invoice-item {
+      margin: 20px 48px 35px;
+      padding: 22px;
+      border: 1px solid #e4eaed;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .invoice-item h3 {
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .invoice-item p {
+      color: #7b8794;
+      font-size: 13px;
+    }
+
+    .item-price {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .item-regular {
+      display: none;
+      color: #89949e;
+      font-size: 13px;
+      text-decoration: line-through;
+      margin-bottom: 3px;
+    }
+
+    .item-discounted {
+      font-size: 20px;
+      font-weight: 800;
+      color: #087f8c;
+    }
+
+    .item-discount-badge {
+      display: none;
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: #e8f7f1;
+      color: #16805d;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* SUMMARY */
+    .summary {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 48px 40px;
+    }
+
+    .summary-box {
+      width: 390px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      color: #65717d;
+    }
+
+    .summary-row strong {
+      color: #172033;
+    }
+
+    .regular-summary {
+      text-decoration: none;
+    }
+
+    .regular-summary.discounted {
+      text-decoration: line-through;
+      color: #8a969f !important;
+    }
+
+    .discount {
+      color: #16805d !important;
+      font-weight: 700;
+    }
+
+    .summary-total {
+      margin-top: 12px;
+      padding: 18px 0;
+      border-top: 2px solid #087f8c;
+      border-bottom: 2px solid #087f8c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-total span {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .summary-total strong {
+      color: #087f8c;
+      font-size: 25px;
+    }
+
+    /* PAY BUTTON */
+    .pay-button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 17px;
+      border: none;
+      border-radius: 10px;
+      background: #087f8c;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .pay-button:hover {
+      background: #066b75;
+      transform: translateY(-1px);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #f8fafb;
+      padding: 30px 48px 38px;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-section {
+      flex: 1;
+    }
+
+    .footer-section h3 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #087f8c;
+    }
+
+    .footer-section p {
+      color: #697784;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .signature {
+      text-align: right;
+    }
+
+    .signature-line {
+      width: 190px;
+      border-top: 1px solid #89949e;
+      margin: 35px 0 7px auto;
+    }
+
+    /* ACTIONS */
+    .actions {
+      max-width: 1050px;
+      margin: 20px auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .print-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      background: #e8eef1;
+      color: #34434f;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 850px) {
+      .plans {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 10px;
+      }
+
+      .header {
+        padding: 30px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .invoice-title {
+        text-align: left;
+      }
+
+      .details {
+        padding: 25px;
+        grid-template-columns: 1fr;
+      }
+
+      .right {
+        text-align: left;
+      }
+
+      .plan-selector {
+        padding: 25px;
+      }
+
+      .invoice-item {
+        margin: 20px 25px 30px;
+      }
+
+      .summary {
+        padding: 0 25px 30px;
+      }
+
+      .summary-box {
+        width: 100%;
+      }
+
+      .footer {
+        padding: 25px;
+        flex-direction: column;
+      }
+
+      .signature {
+        text-align: left;
+      }
+
+      .signature-line {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .plans {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .invoice-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .item-price {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .invoice {
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .actions,
+      .pay-button,
+      .plan-selector {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="actions">
+    <button class="print-button" onclick="window.print()">
+      Print / Save PDF
+    </button>
+  </div>
+
+  <main class="invoice">
+
+    <!-- HEADER -->
+    <header class="header">
+
+     <div class="school-brand">
+
+  <div class="logo">
+    <img
+      src="logo.png"
+      alt="Maiduguri Capital School Logo"
+    >
+  </div>
+
+  <div class="school-info">
+
+    <div class="school-name">
+      Maiduguri Capital School
+    </div>
+
+    <div class="school-subtitle">
+      Technology Services &amp; Digital Infrastructure
+    </div>
+
+  </div>
+
+</div>
+
+      <div class="invoice-title">
+        <h1>INVOICE</h1>
+        <p>Invoice No: MCS-INV-2026-001</p>
+      </div>
+
+    </header>
+
+
+    <!-- DETAILS -->
+    <section class="details">
+
+      <div class="detail-box">
+
+        <h3>Bill To</h3>
+
+        <p>
+          <strong>Maiduguri Capital School</strong><br>
+          Maiduguri, Borno State<br>
+          Nigeria
+        </p>
+
+      </div>
+
+      <div class="detail-box right">
+
+        <h3>Invoice Information</h3>
+
+        <p>
+          <strong>Invoice Date:</strong> 19 August 2026<br>
+          <strong>Service:</strong> Website &amp; Infrastructure<br>
+          <strong>Currency:</strong> Nigerian Naira (₦)
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- PLAN SELECTOR -->
+    <section class="plan-selector">
+
+      <h3>Select Service Period</h3>
+
+      <div class="plans">
+
+        <button class="plan active" data-year="1">
+          <strong>1 Year</strong>
+          <span class="plan-price">
+            <span class="plan-discounted">₦215,000</span>
+          </span>
+        </button>
+
+        <button class="plan" data-year="2">
+          <strong>2 Years</strong>
+          <span class="plan-price">
+            <span class="plan-regular">₦430,000</span>
+            <span class="plan-discounted">₦392,000</span>
+          </span>
+        </button>
+
+        <button class="plan" data-year="3">
+          <strong>3 Years</strong>
+          <span class="plan-price">
+            <span class="plan-regular">₦645,000</span>
+            <span class="plan-discounted">₦575,000</span>
+          </span>
+        </button>
+
+        <button class="plan" data-year="4">
+          <strong>4 Years</strong>
+          <span class="plan-price">
+            <span class="plan-regular">₦860,000</span>
+            <span class="plan-discounted">₦694,000</span>
+          </span>
+        </button>
+
+        <button class="plan" data-year="5">
+          <strong>5 Years</strong>
+          <span class="plan-price">
+            <span class="plan-regular">₦1,075,000</span>
+            <span class="plan-discounted">₦750,000</span>
+          </span>
+        </button>
+
+        <button class="plan" data-year="10">
+          <strong>10 Years</strong>
+          <span class="plan-price">
+            <span class="plan-regular">₦2,150,000</span>
+            <span class="plan-discounted">₦1,259,000</span>
+          </span>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- INVOICE ITEM -->
+    <section class="invoice-item">
+
+      <div>
+
+        <h3>
+          Domain Name, VPS, Site Update &amp; Maintenance
+        </h3>
+
+        <p>
+          <span id="selectedYears">1</span>-year service package
+        </p>
+
+      </div>
+
+      <div class="item-price">
+
+        <div
+          class="item-regular"
+          id="itemRegular"
+        >
+          ₦215,000
+        </div>
+
+        <div
+          class="item-discounted"
+          id="itemDiscounted"
+        >
+          ₦215,000
+        </div>
+
+        <div
+          class="item-discount-badge"
+          id="itemDiscountBadge"
+        >
+          Save ₦0
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+    <section class="summary">
+
+      <div class="summary-box">
+
+        <div class="summary-row">
+
+          <span>Service Period</span>
+
+          <strong id="summaryYears">
+            1 Year
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>Regular Price</span>
+
+          <strong
+            id="regularPrice"
+            class="regular-summary"
+          >
+            ₦215,000
+          </strong>
+
+        </div>
+
+        <div
+          class="summary-row"
+          id="discountRow"
+        >
+
+          <span>Discount</span>
+
+          <strong
+            class="discount"
+            id="discountAmount"
+          >
+            ₦0
+          </strong>
+
+        </div>
+
+        <div
+          class="summary-row"
+          id="discountPercentRow"
+        >
+
+          <span>Discount Rate</span>
+
+          <strong id="discountPercent">
+            0%
+          </strong>
+
+        </div>
+
+        <div class="summary-total">
+
+          <span>
+            TOTAL PAYABLE
+          </span>
+
+          <strong id="totalPrice">
+            ₦215,000
+          </strong>
+
+        </div>
+
+        <button
+          class="pay-button"
+          id="payButton"
+        >
+          Pay ₦215,000
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <div class="footer-section">
+
+        <h3>Service Description</h3>
+
+        <p>
+          Annual domain registration, VPS hosting, website
+          updates, technical support and ongoing website
+          maintenance for Maiduguri Capital School.
+        </p>
+
+      </div>
+
+      <div class="footer-section">
+
+        <h3>Payment Terms</h3>
+
+        <p>
+          Payment is subject to the selected service period
+          and agreed service package.
+        </p>
+
+      </div>
+
+      <div class="footer-section signature">
+
+        <h3>Authorised By SIB</h3> 
+        <div class="signature-line"></div>
+  
+        <p>
+          Authorised Representative 
+        </p>
+
+      </div>
+
+    </footer>
+
+  </main>
+
+
+  <script>
+
+    const plans = {
+
+      1: {
+        years: 1,
+        regular: 215000,
+        price: 215000,
+        discount: 0,
+        percent: 0
+      },
+
+      2: {
+        years: 2,
+        regular: 430000,
+        price: 392000,
+        discount: 38000,
+        percent: 8.84
+      },
+
+      3: {
+        years: 3,
+        regular: 645000,
+        price: 575000,
+        discount: 70000,
+        percent: 10.85
+      },
+
+      4: {
+        years: 4,
+        regular: 860000,
+        price: 694000,
+        discount: 166000,
+        percent: 19.30
+      },
+
+      5: {
+        years: 5,
+        regular: 1075000,
+        price: 750000,
+        discount: 325000,
+        percent: 30.23
+      },
+
+      10: {
+        years: 10,
+        regular: 2150000,
+        price: 1259000,
+        discount: 891000,
+        percent: 35.50
+      }
+
+    };
+
+
+    function formatNaira(value) {
+
+      return '₦' + value.toLocaleString('en-NG');
+
+    }
+
+
+    function selectPlan(year) {
+
+      const plan = plans[year];
+
+      /*
+       * Active plan
+       */
+      document
+        .querySelectorAll('.plan')
+        .forEach(button => {
+
+          button.classList.toggle(
+            'active',
+            Number(button.dataset.year) === year
+          );
+
+        });
+
+
+      /*
+       * Basic information
+       */
+      document.getElementById(
+        'selectedYears'
+      ).textContent = plan.years;
+
+      document.getElementById(
+        'summaryYears'
+      ).textContent =
+        `${plan.years} ${
+          plan.years === 1 ? 'Year' : 'Years'
+        }`;
+
+
+      /*
+       * Regular price
+       */
+      const regularPrice =
+        document.getElementById('regularPrice');
+
+      regularPrice.textContent =
+        formatNaira(plan.regular);
+
+
+      /*
+       * Strike-through regular price
+       * ONLY when a discount exists.
+       */
+      regularPrice.classList.toggle(
+        'discounted',
+        plan.discount > 0
+      );
+
+
+      /*
+       * Discount
+       */
+      document.getElementById(
+        'discountAmount'
+      ).textContent =
+        formatNaira(plan.discount);
+
+
+      document.getElementById(
+        'discountPercent'
+      ).textContent =
+        plan.percent
+          .toFixed(2)
+          .replace('.00', '') + '%';
+
+
+      /*
+       * Hide discount rows when there
+       * is no discount.
+       */
+      document.getElementById(
+        'discountRow'
+      ).style.display =
+        plan.discount > 0 ? 'flex' : 'none';
+
+      document.getElementById(
+        'discountPercentRow'
+      ).style.display =
+        plan.discount > 0 ? 'flex' : 'none';
+
+
+      /*
+       * Invoice item pricing
+       */
+      const itemRegular =
+        document.getElementById('itemRegular');
+
+      const itemDiscounted =
+        document.getElementById('itemDiscounted');
+
+      const itemDiscountBadge =
+        document.getElementById('itemDiscountBadge');
+
+
+      itemRegular.textContent =
+        formatNaira(plan.regular);
+
+      itemDiscounted.textContent =
+        formatNaira(plan.price);
+
+
+      if (plan.discount > 0) {
+
+        itemRegular.style.display = 'block';
+
+        itemDiscountBadge.style.display = 'inline-block';
+
+        itemDiscountBadge.textContent =
+          `Save ${formatNaira(plan.discount)}`;
+
+      } else {
+
+        itemRegular.style.display = 'none';
+
+        itemDiscountBadge.style.display = 'none';
+
+      }
+
+
+      /*
+       * Total
+       */
+      document.getElementById(
+        'totalPrice'
+      ).textContent =
+        formatNaira(plan.price);
+
+
+      /*
+       * Pay button
+       */
+      document.getElementById(
+        'payButton'
+      ).textContent =
+        `Pay ${formatNaira(plan.price)}`;
+
+    }
+
+
+    /*
+     * PLAN SELECTION
+     */
+    document
+      .querySelectorAll('.plan')
+      .forEach(button => {
+
+        button.addEventListener(
+          'click',
+          () => {
+
+            selectPlan(
+              Number(button.dataset.year)
+            );
+
+          }
+        );
+
+      });
+
+
+    /*
+     * PAYMENT
+     */
+    document
+      .getElementById('payButton')
+      .addEventListener('click', () => {
+
+        const activePlan =
+          document.querySelector('.plan.active');
+
+        const year =
+          Number(activePlan.dataset.year);
+
+        const plan =
+          plans[year];
+
+        /*
+         * Connect your payment gateway here.
+         *
+         * Example:
+         *
+         * Paystack({
+         *   amount: plan.price,
+         *   years: plan.years
+         * });
+         */
+
+        console.log(
+          'Payment initiated:',
+          {
+            years: plan.years,
+            amount: plan.price
+          }
+        );
+
+      });
+
+
+    /*
+     * DEFAULT:
+     * 1 YEAR
+     */
+    selectPlan(1);
+	
+	
+	
+	document
+  .getElementById("payButton")
+  .addEventListener("click", async () => {
+
+    const activePlan =
+      document.querySelector(".plan.active");
+
+    const years =
+      Number(activePlan.dataset.year);
+
+    const email = "maiduguricapitalschool@yahoo.com";
+
+    if (!email) {
+
+      alert(
+        "No institution email address encoded."
+      );
+
+      return;
+
+    }
+
+
+    const button =
+      document.getElementById("payButton");
+
+
+    button.disabled = true;
+
+    button.textContent =
+      "Initializing payment...";
+
+
+    try {
+
+      const response =
+        await fetch(
+          "https://payment-init.yusufmainaishaku.workers.dev/",
+          {
+
+            method: "POST",
+
+            headers: {
+              "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+              email,
+              years
+            })
+
+          }
+        );
+
+
+      const result =
+        await response.json();
+
+
+      if (!result.status) {
+
+        throw new Error(
+          result.message ||
+          "Unable to initialize payment."
+        );
+
+      }
+
+
+      /*
+       * Redirect customer to Paystack
+       */
+      window.location.href =
+        result.data.authorization_url;
+
+
+    } catch (error) {
+
+      console.error(error);
+
+      alert(
+        error.message ||
+        "Unable to start payment."
+      );
+
+
+      button.disabled = false;
+
+      button.textContent =
+        `Pay ${formatNaira(
+          plans[years].price
+        )}`;
+
+    }
+
+  });
+
+  </script>
+  
+  
+  
+  <style>
+  .school-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+
+  background: #ffffff;
+
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px;
+
+  flex-shrink: 0;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.12);
+
+  overflow: hidden;
+}
+
+.logo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  border-radius: 8px;
+}
+
+.school-info {
+  min-width: 0;
+}
+
+.school-name {
+  color: #ffffff;
+
+  font-size: 22px;
+  font-weight: 800;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.3px;
+}
+
+.school-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  margin-top: 6px;
+
+  letter-spacing: 0.2px;
+}
+
+
+@media (max-width: 650px) {
+
+  .school-brand {
+    gap: 12px;
+  }
+
+  .logo {
+    width: 58px;
+    height: 58px;
+
+    padding: 6px;
+
+    border-radius: 11px;
+  }
+
+  .school-name {
+    font-size: 17px;
+  }
+
+  .school-subtitle {
+    font-size: 10px;
+  }
+
+}
+  </style>
+
+</body>
+</html>
